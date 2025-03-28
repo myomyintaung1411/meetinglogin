@@ -1,7 +1,7 @@
 <template>
   <div class="relative min-h-screen min-w-full w-full overflow-y-auto    h-screen  items-center max-w-md sm:mx-auto   login__   ">
     <img
-       src="@/assets/login.jpg"
+       src="@/assets/reg.jpg"
       alt=""
       class="w-full h-full object-fill absolute"
     />

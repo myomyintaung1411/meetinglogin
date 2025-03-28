@@ -15,7 +15,26 @@
             </div>
            
         </div>
+        <div @click="logout" class="absolute bottom-5 text-center w-full text-[#4285F4] text-base font-bold">退出登录</div>
     </div>
+    <van-dialog
+    className="customBackround"
+    v-model:show="logoutModel"
+    confirm-button-text="确认"
+    cancel-button-text="取消"
+    :cancelButtonColor="'#252a3e'"
+    :confirm-button-color="'#E24939'"
+    show-cancel-button
+    @confirm="confirmLogout"
+    @cancel="logoutModel = false"
+  >
+    <template #title>
+      <div>
+        提示
+      </div>
+    </template>
+    <p class="text-center py-2 text-black">是否确认退出？</p>
+  </van-dialog>
 </template>
 
 <script setup>
@@ -33,7 +52,7 @@ const linksData = computed(()=> store.getters["app/LinkData"])
 const loginInfo = computed(()=> store.getters["app/LoginData"])
 const roomLink = computed(() => store.getters["app/RoomLink"]);
 const liveLink = computed(() => store.getters["app/LiveLink"]);
-
+const logoutModel = ref(false)
 const joinLive = () => {
     //here i need to link for live
     let realname = loginInfo.value?.info?.userUuid
@@ -46,6 +65,19 @@ const metting = () => {
     let url = roomLink.value + '&account=' + loginInfo.value?.info?.userUuid + '&token=' + loginInfo.value?.info?.userToken + '&realname=' + realname
 
     router.push({path:'/metting',query:{url:url}})
+}
+
+const logout = () => {
+    logoutModel.value = true
+}
+
+const confirmLogout = () => {
+   window.localStorage.clear();
+    // Remove specific keys from localStorage
+  setTimeout(() => {
+    window.location.reload();
+    router.push("/login");
+  }, 500);
 }
 
 onMounted(()=>{

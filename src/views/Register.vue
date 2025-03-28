@@ -160,9 +160,12 @@
       <div  class="flex justify-between items-center pt-4 text-[#000] font-bold tracking-wider text-sm cursor-pointer"  >
           <div class="flex items-center">
             <span>已有账号？</span>
-            <span @click="goSection(1)" class="text-[#4285F4] text-base"
+            <span @click="goSection(1)" class="text-[#4285F4] text-sm"
               >登录</span
             >
+          </div>
+          <div @click="goDemo" class="text-[#4285F4] text-sm">
+            场外观看
           </div>
         </div>
       <div class="pt-6">
@@ -210,6 +213,11 @@ const downLoadApp = computed(() => {
 
 const goChat = () => {
   router.push({ name: 'Chat', query: { url: noticeData.value?.customer_url  } })
+
+}
+
+const goDemo = () => {
+  router.push({ name: 'DemoPlay', query: { url: Global.demoUrl  } })
 
 }
 

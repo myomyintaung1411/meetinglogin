@@ -12,6 +12,8 @@ import { useNetwork  } from "@vueuse/core";
 // } = useScreenOrientation()
 
 // lockOrientation('portrait-primary')
+const is_wechat = ref(false)
+const is_qq = ref(false); // New ref to check for QQ Browser
 
 const loading = ref(true)
 // Get the network information and status
@@ -22,11 +24,52 @@ const { isOnline, onlineAt } = toRefs(network);
       loading.value = false
     }, 1000)
 
+    
+    // function isWeChat() {
+    // const ua = window.navigator.userAgent.toLowerCase();
+    // const reg = /(micromessenger|wechatdevtools|WindowsWechat|其他可能的标识)/i;
+
+    //     is_wechat.value = reg.test(ua);
+    //     //store.commit('app/IS_WECHAT', is_wechat.value);
+    //     console.log(is_wechat.value,"ggggggggggggg")
+    // }
+
+    function checkBrowser() {
+  const ua = window.navigator.userAgent.toLowerCase();
+
+  // Detect WeChat
+  const wechatReg = /(micromessenger|wechatdevtools|WindowsWechat|其他可能的标识)/i;
+  is_wechat.value = wechatReg.test(ua);
+
+  // Detect QQ Browser
+  const qqReg = /(mqqbrowser|qq\/)/i;
+  is_qq.value = qqReg.test(ua);
+
+  console.log("WeChat:", is_wechat.value);
+  console.log("QQ Browser:", is_qq.value);
+}
+
+
+    onMounted(()=>{
+      checkBrowser()
+            //getConfig();
+    })
+
 </script>
 
 
 <template>
   <div  class="w-full h-full relative sm:hidden sm:mx-auto  ">
+    <div v-if="is_wechat || is_qq" class="absolute w-screen h-screen bg-black bg-opacity-50 z-50">
+        <div class="flex items-center justify-end text-white">
+            <div class="flex flex-col justify-end items-end py-1  px-3 text-right">
+            <img src="@/assets/arrow.svg" alt="arrow" class="w-12">
+            <!-- <p>Click Above</p> -->
+            <p class="text-xl">点击右上角</p>
+            <p class="text-xl">选择在浏览器打开</p>
+            </div>
+        </div>
+        </div>
   <div v-if="isOnline">
     <!-- <div v-if="loading" class="w-full h-screen flex flex-col justify-center items-center bg-[#941010]">
       <div class="loader">

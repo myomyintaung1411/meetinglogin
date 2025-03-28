@@ -1,10 +1,10 @@
 <template>
   <div class="relative min-h-screen min-w-full w-full overflow-y-auto    h-screen  items-center max-w-md sm:mx-auto   login__   ">
-    <!-- <img
-       :src="Global?.ossLink + 'loginbg.jpg'"
+    <img
+       src="@/assets/login.jpg"
       alt=""
       class="w-full h-full object-fill absolute"
-    /> -->
+    />
 
    <section class="px-3 py-5 z-10 flex flex-col items-center justify-center overflow-y-auto fixed top-0 left-0 right-0 bottom-0">
     <!-- <div class="flex items-center justify-center text-white tracking-wider space-x-3 text-base px-10  absolute top-20 w-full">

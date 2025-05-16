@@ -14,11 +14,17 @@
               >
             加入直播
             </span> -->
+            <span @click="refresh"   class="text-md absolute right-4 text-gray">
+              <svg xmlns="http://www.w3.org/2000/svg" v-bind:style="{ transform: `rotate(${deg}deg)` }" viewBox="0 0 24 24" fill="currentColor" class="size-6 transition-transform duration-500 ease-in-out">
+              <path fill-rule="evenodd" d="M4.755 10.059a7.5 7.5 0 0 1 12.548-3.364l1.903 1.903h-3.183a.75.75 0 1 0 0 1.5h4.992a.75.75 0 0 0 .75-.75V4.356a.75.75 0 0 0-1.5 0v3.18l-1.9-1.9A9 9 0 0 0 3.306 9.67a.75.75 0 1 0 1.45.388Zm15.408 3.352a.75.75 0 0 0-.919.53 7.5 7.5 0 0 1-12.548 3.364l-1.902-1.903h3.183a.75.75 0 0 0 0-1.5H2.984a.75.75 0 0 0-.75.75v4.992a.75.75 0 0 0 1.5 0v-3.18l1.9 1.9a9 9 0 0 0 15.059-4.035.75.75 0 0 0-.53-.918Z" clip-rule="evenodd" />
+            </svg>
+            </span>
             </div>
         <div class="w-full relative text-white __iframe">
 
           <div style="" class="relative h-full w-full">
             <iframe ref="iframeRef"
+            :key="reloadKey"
             :src="url"
             scrolling="no"
             seamless="seamless"
@@ -45,6 +51,8 @@ const route = useRoute();
 const url = ref('')
 const iframeRef = ref('')
 const loading = ref(true);
+const reloadKey = ref(Date.now());
+const deg = ref(0)
 
 const meetingUrl = computed(()=> store.getters["app/METTING_URL"])
 const noticeData = computed(()=> store.getters["app/NoticeData"])
@@ -61,17 +69,20 @@ function joinLive() {
   console.log("live address ",url.value)
 }
 
-
+const refresh = () => {
+deg.value += 360;
+ window.location.reload()
+};
 
 onMounted(() => {
     // Show loading indicator
-    if(loading.value){
-      showLoadingToast({
-        message: "加载中...",
-        forbidClick: true,
-        loadingType: "spinner",
-    });
-    }
+    // if(loading.value){
+    //   showLoadingToast({
+    //     message: "加载中...",
+    //     forbidClick: true,
+    //     loadingType: "spinner",
+    // });
+    // }
 
       if (route?.query !== undefined && route.query?.url !== undefined) {
        url.value = route.query?.url;

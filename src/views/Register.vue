@@ -31,9 +31,9 @@
                 <span> ：</span>
          </div>
               <input
-              v-model.trim="name"
+              v-model.trim="name" @input="onNameInput"
                   autocomplete="off"
-                  placeholder="请输入用户名"
+                  placeholder="请输入账号"
                   class="input-name  bg-transparent outline-0 px-3 border-none text-[#333] outline-none focus:outline-none focus:border-none w-full h-full placeholder:text-[#999999] placeholder:font-medium placeholder:tracking-wide"
                   
                   type="text" 
@@ -49,7 +49,7 @@
                 <span> ：</span>
          </div>
               <input
-              v-model.trim="nickname"
+              v-model.trim="nickname" 
                   autocomplete="off"
                   placeholder="请输入昵称"
                   class="input-name  bg-transparent outline-0 px-3 border-none text-[#333] outline-none focus:outline-none focus:border-none w-full h-full placeholder:text-[#999999] placeholder:font-medium placeholder:tracking-wide"
@@ -252,6 +252,35 @@ const goDown = () => {
   router.push({ name: 'AppDown', query: { url: Global?.appDownLoad  } })
 }
 
+// const onNameInput = (e) => {
+//   // Remove any non-ASCII character
+//   name.value = e.target.value.replace(/[^\x00-\x7F]/g, '');
+//    return showToast("账号仅支持 英文和数字");
+// };
+
+let nameToastShown = false;
+
+const onNameInput = (e) => {
+  const original = e.target.value;
+  const filtered = original.replace(/[^\x00-\x7F]/g, '');
+
+  if (original !== filtered) {
+    if (!nameToastShown) {
+      showToast("账号仅支持英文和数字");
+      nameToastShown = true;
+
+      // Reset the flag after a short delay to prevent toast spamming
+      setTimeout(() => {
+        nameToastShown = false;
+      }, 1500); // 1.5 seconds or adjust as needed
+    }
+  }
+
+  name.value = filtered;
+};
+
+
+
 const onSubmit = () => {
  // return showToast('已停止注册服务')
   if (
@@ -261,6 +290,9 @@ const onSubmit = () => {
      confirmpass.value == ""
   )
     return showToast("请输入完整的信息");
+    if (!/^[\x00-\x7F]*$/.test(name.value)) {
+        return showToast("账号仅支持 英文和数字");
+      }
   if (password.value.length < 6) return showToast("密码必须至少有6个字符长");
   if (password.value !== confirmpass.value)  return showToast("两次输入密码不一致");
   //  if (username.value == password.value)   return showToast("账号和密码不能相同");

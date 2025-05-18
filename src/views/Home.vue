@@ -58,13 +58,16 @@ const joinLive = () => {
     let realname = loginInfo.value?.info?.userUuid
     let url = liveLink.value + '&account=' + loginInfo.value?.info?.userUuid + '&token=' + loginInfo.value?.info?.userToken + '&realname=' + realname
 
-    router.push({path:'/livemetting',query:{url:url}})
+    // router.push({path:'/livemetting',query:{url:url}})
+        window.open(url,"_blank","noopener")
+
 }
 const metting = () => {
     let realname = loginInfo.value?.info?.nickname
     let url = roomLink.value + '&account=' + loginInfo.value?.info?.userUuid + '&token=' + loginInfo.value?.info?.userToken + '&realname=' + realname
 
-    router.push({path:'/metting',query:{url:url}})
+   // router.push({path:'/metting',query:{url:url}})
+    window.open(url,"_blank","noopener")
 }
 
 const logout = () => {
